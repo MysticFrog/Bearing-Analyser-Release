@@ -37,8 +37,10 @@ For unattended installs: `/S` (silent), `/allusers`, `/D="C:\Folder"`, `/nodeskt
 - Adaptive peak detection against an estimated noise floor
 - Peak-hold trace, with an option to hide the live trace
 - Click any peak to label its frequency
-- Amplitude scale that grows with the largest peak, or a fixed reference
-- Automatic shaft RPM detection
+- Amplitude scale that grows with the largest peak, a fixed reference, or **dBFS** (see
+  below)
+- Detection results stay the same whatever FFT window or zero-padding you choose
+- Automatic shaft RPM detection; RPM can also be typed, with the shaft frequency shown
 
 **Filters and envelope analysis**
 - High-pass, low-pass, notch and 3-band EQ filters, applied without phase shift
@@ -60,8 +62,38 @@ For unattended installs: `/S` (silent), `/allusers`, `/D="C:\Folder"`, `/nodeskt
   automatically when it is opened
 
 **General**
+- Status bar with the latest message, peak counts and trial time remaining
+- Keyboard shortcuts: Space play/pause, Home rewind, R record, P snapshot, Ctrl+L clear
+  labels, Ctrl+O open, Ctrl+, settings, F1 about
 - Dark, light and system themes
 - Interface in English, Chinese, Japanese, Korean, Russian, French, Spanish, Italian and German
+
+## Menus
+
+| Menu | Contains |
+|---|---|
+| **File** | Signal source, input device, open media, record, snapshot, quit |
+| **View** | Fault-frequency overlay, overlay sidebands and brightness, theme |
+| **Analysis** | FFT points, FFT window, zero-padding, channel mode |
+| **Processing** | Noise reduction, filters and envelope, audio output device |
+| **Libraries** | Browse bearings, manage libraries, library editor |
+| **Settings** | Analyser settings, noise presets, language |
+| **About** | Licence, purchase, changelog |
+
+The amplitude scale, its range and the Min/Max Hz frequency range are in the toolbar above
+the plot.
+
+## Comparing levels across recordings (dBFS)
+
+Choose **Scale > dBFS (comparable across files)** in the toolbar above the plot. Levels are
+shown in dB relative to a full-scale sine (0 dBFS), corrected for FFT size, window and
+zero-padding, on a fixed dB range that you set (default -120 to 0 dB), so the plot does not
+rescale between files. Labelled peaks show their level and the cursor readout is in dBFS.
+
+- Use the **flat-top** window (Analysis > FFT window) for the most accurate peak levels;
+  with Hann a tone between FFT bins can read up to about 1.4 dB low.
+- Levels are only comparable between recordings made with the same sensor, mounting point
+  and input gain.
 
 ## Importing bearings
 
